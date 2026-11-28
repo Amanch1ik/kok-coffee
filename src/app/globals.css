@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette (ui-ux-pro-max: premium dark + gold): KÖK navy + warm ivory + brass.
+     Token names are kept stable across the codebase. */
+  --color-cream: #faf8f3;        /* warm ivory surface */
+  --color-cream-2: #f1ece2;      /* stone tint surface */
+  --color-ink: #0b1733;          /* KÖK navy — text & dark sections */
+  --color-ink-soft: #4a5468;     /* muted text, 7:1 on ivory */
+  --color-olive: #9a6a12;        /* brass accent, 4.6:1 on ivory */
+  --color-olive-dark: #7d5510;
+  --color-gold: #d9b26a;         /* light gold for dark sections, 8:1 on navy */
+  --color-line: rgb(11 23 51 / 0.1);
+
+  --font-serif: var(--font-display), "Times New Roman", serif;
+  --font-sans: var(--font-body), system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  -webkit-text-size-adjust: 100%;
+  touch-action: manipulation;
+}
+
+a,
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-ink);
+  color: #fff;
+}
+
+/* subtle paper grain */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* soft blue aura behind the hero */
+.aura {
+  background:
+    radial-gradient(60% 55% at 78% 18%, rgb(217 178 106 / 0.16), transparent 70%),
+    radial-gradient(45% 45% at 8% 72%, rgb(11 23 51 / 0.05), transparent 70%);
+}
+
+/* hairline gold rule used for premium dividers */
+.rule-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+  opacity: 0.6;
+}
+
+/* hover-lift for cards: transform only, no layout shift */
+.lift {
+  transition: transform 0.5s var(--ease-out-expo), box-shadow 0.5s var(--ease-out-expo);
+}
+.lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 48px -28px rgb(11 23 51 / 0.35);
+}
+
+.marquee {
+  animation: marquee 38s linear infinite;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-olive);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
